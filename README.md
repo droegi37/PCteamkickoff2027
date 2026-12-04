@@ -8,6 +8,7 @@ Bewusst **nicht** im Angebot: Fr 01.01. (Neujahr), Do 04.02. (Weiberfastnacht), 
 |---|---|
 | `index.html` | Die komplette Website (HTML, CSS, JavaScript in einer Datei) |
 | `Auswertung_Team-Kickoff-2027.xlsx` | Auswertung mit automatischer Summe, Rang und Favorit |
+| `img/` | Die 4 Fotos der Seite (verkleinert, frei lizenziert, siehe Hinweise) |
 
 ---
 
@@ -114,13 +115,13 @@ Schickt jemand mehrfach, gilt die Mail mit dem **jüngsten Zeitstempel**.
 
 | # | Was tun | Erwartetes Ergebnis |
 |---|---|---|
-| 1 | Vercel-Link öffnen (noch mit Platzhalter) | Titelbild, Einladung, 4 Info-Kärtchen, 6 Wochen-Karten (KW 1–6) erscheinen |
+| 1 | Vercel-Link öffnen (noch mit Platzhalter) | Titelbild (Burg im Winter), Einladung, 4 Info-Kärtchen, Abschnitt „Unser Ort“ mit 3 Fotos, 6 Wochen-Karten (KW 1–6) |
 | 2 | Ohne Eingaben auf den Absenden-Button klicken | Rote Hinweisbox; Namensfeld und alle 28 Termine sind rot markiert |
 | 3 | Namen wählen, bei KW 5 „Woche: passt nicht“ klicken | Alle 4 Tage der KW 5 werden auf „nicht“ gesetzt; Zähler zeigt 4 / 28 |
 | 4 | KW 5 und KW 6 ansehen | Hinweise „Do 04.02. entfällt (Weiberfastnacht)“ und „Mo 08.02. entfällt (Rosenmontag)“ |
 | 5 | Alle Termine bis auf einen ausfüllen, absenden | Button zeigt „Noch 1 Termin offen“; nur dieser Termin bleibt rot |
 | 6 | Letzten Termin ausfüllen, absenden | Hinweis „Access Key ist noch nicht eingetragen“ (Beweis: Prüfung funktioniert) |
-| 7 | Key einbauen (1D), nach „Ready“ in Vercel Seite neu laden | Seite lädt; Titelbild und 3 Bilder sind sichtbar (sonst Farbverlauf – siehe Hinweise) |
+| 7 | Key einbauen (1D), nach „Ready“ in Vercel Seite neu laden | Seite lädt; Titelbild und 3 Fotos sind sichtbar |
 | 8 | Als „Nils“ komplett ausfüllen, Kommentar „Test 1“, absenden | Bestätigung „Danke, Nils!“ erscheint, ohne Seitenwechsel |
 | 9 | Postfach prüfen (ggf. Spam) | Mail mit Betreff „Team-Kickoff 2027 – Antwort von Nils“, 28 Zeilen, Summe, Kommentar, Zeitstempel |
 | 10 | „Antwort ändern“ klicken, 1 Termin ändern, erneut absenden | Zweite Mail mit späterem Zeitstempel kommt an |
@@ -136,7 +137,16 @@ Schickt jemand mehrfach, gilt die Mail mit dem **jüngsten Zeitstempel**.
 
 ## Hinweise
 
-- **Bilder:** Unsplash-Fotos (Unsplash-Lizenz) werden direkt von `images.unsplash.com` geladen: Berggipfel über Wolken im Morgenlicht (Titel), Team am Tisch, Notizbuch/Planung, Kaffee. Lädt ein Bild nicht, erscheint stattdessen ein Farbverlauf in Morgenrot-Tönen. Austauschen: in `index.html` die Adresse `https://images.unsplash.com/photo-…` durch die eines anderen Unsplash-Fotos ersetzen (auf unsplash.com Foto öffnen → Rechtsklick auf das Bild → „Bildadresse kopieren“). Ein Foto der Marienburg selbst ist nicht enthalten, da es dort kein frei lizenziertes gibt.
+- **Bilder:** Fotos von Wikimedia Commons, verkleinert und im Ordner `img/` mitveröffentlicht (keine Abrufe von fremden Servern). Sie zeigen **vergleichbare Wasserburgen im Rheinland, nicht die Marienburg selbst**; das steht auch auf der Seite. Die Lizenzen verlangen die Nennung von Fotograf und Lizenz – das steht im Footer und am Titelbild und muss bei einem Austausch mitgepflegt werden.
+
+  | Datei | Motiv | Fotograf | Lizenz | Quelle |
+  |---|---|---|---|---|
+  | `img/burg-satzvey-winter.jpg` | Burg Satzvey (Titelbild) | Thomas Hummel | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Burg_Satzvey_02.jpg) |
+  | `img/haus-graven.jpg` | Haus Graven, Langenfeld | Lederstrumpf | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Haus_Graven.jpg) |
+  | `img/schloss-paffendorf.jpg` | Schloss Paffendorf, Bergheim | Raimond Spekking | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Schloss_Paffendorf,_Bergheim-0184.jpg) |
+  | `img/schloss-paffendorf-winter.jpg` | Schloss Paffendorf im Winter | Bert | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:SchlossPaffendorf.jpg) |
+
+  Lädt ein Bild nicht, erscheint ein Farbverlauf in Morgenrot-Tönen.
 - **Entwurf:** Die Seite merkt sich Eingaben im jeweiligen Browser. Wer die Seite erneut öffnet, findet seine letzten Angaben vor und kann sie direkt anpassen.
 - **Kein Missbrauchsschutz per Login:** Jede Person mit dem Link kann für jeden Namen antworten. Für 4 Personen im Team ist das vertretbar; im Zweifel hilft der Zeitstempel.
 - **Suchmaschinen:** Die Seite ist per `noindex` von Suchmaschinen ausgeschlossen.

@@ -11,9 +11,10 @@
 <style>
   /* ============ Farben & Grundwerte ============ */
   :root {
-    --cream: #f3f1ec;
-    --cream-2: #e2ddd2;
-    --paper: #fffdf9;
+    --cream: #f4efe6;
+    --cream-2: #e4dbcc;
+    --paper: #fffcf7;
+    --stone: #8a7a66;
     --green: #1d3346;
     --green-2: #2b4a63;
     --amber: #e08a4f;
@@ -56,7 +57,7 @@
   .hero img {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
-    object-fit: cover;
+    object-fit: cover; object-position: center 45%;
   }
   .hero::after {
     content: "";
@@ -84,6 +85,18 @@
   }
   @keyframes rise-sun { from { transform: translateY(18vh); opacity: .2 } to { transform: none; opacity: 1 } }
   @media (prefers-reduced-motion: reduce) { .dawn { animation: none; } html { scroll-behavior: auto; } }
+  .hero-credit {
+    position: absolute; right: 14px; bottom: 50px; z-index: 2;
+    font-size: .72rem; color: rgba(255,255,255,.7); text-shadow: 0 1px 3px rgba(0,0,0,.6);
+  }
+
+  /* Zinnen-Motiv (Burg) über Karten */
+  .crenel { position: relative; }
+  .crenel::before {
+    content: ""; position: absolute; left: 24px; right: 24px; top: -12px; height: 9px;
+    background: repeating-linear-gradient(90deg, var(--amber) 0 18px, transparent 18px 34px);
+    border-radius: 2px 2px 0 0;
+  }
 
   /* ============ Einladung ============ */
   .invite {
@@ -104,14 +117,25 @@
   }
   .fact b { color: var(--amber-2); }
 
-  /* ============ Bildstreifen ============ */
-  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0 8px; }
+  /* ============ Unser Ort ============ */
+  .place { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; align-items: center; margin: 44px 0 8px; }
+  .kicker { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--amber-2); }
+  .place h2 { font-size: 2rem; color: var(--green); margin: 6px 0 10px; }
+  .place p { margin: 0 0 10px; }
+  .place-note { font-size: .86rem; color: var(--muted); border-left: 3px solid var(--cream-2); padding-left: 10px; }
+  .gallery { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; height: 380px; }
   .gallery figure {
-    margin: 0; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden;
+    position: relative; margin: 0; border-radius: 12px; overflow: hidden; min-height: 0;
     background: linear-gradient(135deg, var(--amber) 0%, var(--wine) 60%, var(--green) 100%);
   }
+  .gallery figure.big { grid-row: span 2; }
   .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
   .gallery figure:hover img { transform: scale(1.04); }
+  .gallery figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 8px;
+    font-size: .8rem; font-weight: 500; color: #fff;
+    background: linear-gradient(180deg, rgba(16,29,41,0) 0%, rgba(16,29,41,.75) 100%);
+  }
 
   /* ============ Formular ============ */
   section.block { margin-top: 36px; }
@@ -266,6 +290,7 @@
   /* ============ Responsive ============ */
   @media (max-width: 920px) {
     .weeks { grid-template-columns: repeat(2, 1fr); }
+    .place { grid-template-columns: 1fr; }
   }
   @media (max-width: 620px) {
     .hero { min-height: 64vh; }
@@ -274,7 +299,12 @@
     .invite p { font-size: 1.03rem; }
     .names { grid-template-columns: repeat(2, 1fr); }
     .weeks { grid-template-columns: 1fr; }
-    .gallery { gap: 8px; }
+    .place { grid-template-columns: 1fr; gap: 16px; margin-top: 36px; }
+    .place h2 { font-size: 1.7rem; }
+    .gallery { height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 8px; }
+    .gallery figure { aspect-ratio: 4/3; }
+    .gallery figure.big { grid-row: auto; grid-column: span 2; aspect-ratio: 16/9; }
+    .hero-credit { bottom: 44px; right: 10px; }
     .opt span { min-width: 52px; height: 42px; }
     .submit-area { flex-direction: column; align-items: stretch; text-align: center; }
   }
@@ -284,20 +314,21 @@
 
 <!-- ============ HERO ============ -->
 <header class="hero">
-  <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2000&q=75"
-       alt="Berggipfel über einem Wolkenmeer im Morgenlicht" onerror="this.remove()">
+  <img src="img/burg-satzvey-winter.jpg"
+       alt="Wasserburg mit Türmen an einem klaren Wintermorgen" onerror="this.remove()">
   <div class="dawn" aria-hidden="true"></div>
   <div class="wrap">
     <span class="eyebrow">People &amp; Culture · Team-Kickoff 2027</span>
     <h1>Gemeinsam<br><em>ins neue Jahr.</em></h1>
     <p class="sub">Ein Tag in der Marienburg Monheim: Kaffee, Klarheit und Zeit füreinander – wir sammeln Kraft, setzen den Fokus und starten als Team in 2027.</p>
   </div>
+  <span class="hero-credit">Burg Satzvey im Winter · Foto: Thomas Hummel, CC BY-SA 4.0</span>
 </header>
 
 <main class="wrap">
 
   <!-- ============ EINLADUNG ============ -->
-  <div class="invite">
+  <div class="invite crenel">
     <p>Hallo Lisa, Rebekka und Katrin – ein neues Jahr, ein guter Moment, um gemeinsam innezuhalten und loszulegen. Für unseren Team-Kickoff 2027 nehmen wir uns einen ganzen Tag in der Marienburg Monheim: Wir schauen auf unsere Strategie, schärfen die Roadmap und nehmen uns Zeit für unsere Team-Themen – in ruhiger, gemütlicher Atmosphäre, mit Raum zum Nachdenken und Durchatmen. Damit der Tag für alle passt, trag bitte bis Freitag, 11. Dezember ein, wann du kannst – dauert nur ein paar Minuten.</p>
     <p class="sign">Nils</p>
     <div class="facts">
@@ -308,12 +339,20 @@
     </div>
   </div>
 
-  <!-- ============ BILDER ============ -->
-  <div class="gallery" aria-hidden="true">
-    <figure><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy" onerror="this.remove()"></figure>
-    <figure><img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy" onerror="this.remove()"></figure>
-    <figure><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy" onerror="this.remove()"></figure>
-  </div>
+  <!-- ============ UNSER ORT ============ -->
+  <section class="place">
+    <div>
+      <span class="kicker">Unser Ort</span>
+      <h2>Marienburg Monheim</h2>
+      <p>Ein historisches Anwesen in Monheim am Rhein: raus aus dem Büro, weg vom Alltag – ein Ort zum Durchatmen, Nachdenken und gemeinsamen Planen. Gute Voraussetzungen, um mit Kraft und klarem Fokus ins Jahr zu starten.</p>
+      <p class="place-note">Zur Einstimmung zeigen die Fotos vergleichbare Wasserburgen im Rheinland – nicht die Marienburg selbst.</p>
+    </div>
+    <div class="gallery">
+      <figure class="big"><img src="img/haus-graven.jpg" alt="Wasserburg Haus Graven mit Spiegelung im Wassergraben" loading="lazy" onerror="this.remove()"><figcaption>Haus Graven, Langenfeld</figcaption></figure>
+      <figure><img src="img/schloss-paffendorf.jpg" alt="Schloss Paffendorf mit Wassergraben im Sommer" loading="lazy" onerror="this.remove()"><figcaption>Schloss Paffendorf, Bergheim</figcaption></figure>
+      <figure><img src="img/schloss-paffendorf-winter.jpg" alt="Turm von Schloss Paffendorf zwischen kahlen Winterbäumen" loading="lazy" onerror="this.remove()"><figcaption>Schloss Paffendorf im Winter</figcaption></figure>
+    </div>
+  </section>
 
   <!-- ============ FORMULAR ============ -->
   <form id="form" novalidate>
@@ -364,7 +403,7 @@
   </form>
 
   <!-- ============ BESTÄTIGUNG ============ -->
-  <div class="thanks" id="thanks" role="status" tabindex="-1">
+  <div class="thanks crenel" id="thanks" role="status" tabindex="-1">
     <div class="glow" aria-hidden="true">🌅</div>
     <h2 id="thanks-title">Danke!</h2>
     <p>Deine Antwort ist angekommen. Sobald alle eingetragen haben, meldet sich Nils mit dem Kickoff-Termin.</p>
@@ -377,7 +416,11 @@
 
 <footer>
   <div class="wrap">
-    <p><b>Bildnachweis:</b> Fotos von <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>, genutzt unter der <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash-Lizenz</a> (frei nutzbar).</p>
+    <p><b>Bildnachweis</b> (Wikimedia Commons, verkleinert):
+      <a href="https://commons.wikimedia.org/wiki/File:Burg_Satzvey_02.jpg" target="_blank" rel="noopener">Burg Satzvey</a> – Thomas Hummel, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a> ·
+      <a href="https://commons.wikimedia.org/wiki/File:Haus_Graven.jpg" target="_blank" rel="noopener">Haus Graven</a> – Lederstrumpf, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a> ·
+      <a href="https://commons.wikimedia.org/wiki/File:Schloss_Paffendorf,_Bergheim-0184.jpg" target="_blank" rel="noopener">Schloss Paffendorf</a> – Raimond Spekking, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a> ·
+      <a href="https://commons.wikimedia.org/wiki/File:SchlossPaffendorf.jpg" target="_blank" rel="noopener">Schloss Paffendorf im Winter</a> – Bert, <a href="https://creativecommons.org/licenses/by/2.0/deed.de" target="_blank" rel="noopener">CC BY 2.0</a></p>
     <p>Datenübermittlung per E-Mail über <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a> · Daten werden nach dem Kickoff gelöscht.</p>
   </div>
 </footer>
