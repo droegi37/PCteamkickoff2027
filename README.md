@@ -119,7 +119,7 @@ Schickt jemand mehrfach, gilt die Mail mit dem **jüngsten Zeitstempel**.
 | 2 | Ohne Eingaben auf den Absenden-Button klicken | Rote Hinweisbox; Namensfeld und alle 28 Termine sind rot markiert |
 | 3 | Namen wählen, bei KW 5 „Woche: passt nicht“ klicken | Alle 4 Tage der KW 5 werden auf „nicht“ gesetzt; Zähler zeigt 4 / 28 |
 | 4 | KW 5 und KW 6 ansehen | Hinweise „Do 04.02. entfällt (Weiberfastnacht)“ und „Mo 08.02. entfällt (Rosenmontag)“ |
-| 5 | Alle Termine bis auf einen ausfüllen, absenden | Button zeigt „Noch 1 Termin offen“; nur dieser Termin bleibt rot |
+| 5 | Alle Termine bis auf einen ausfüllen, absenden | Unter dem Button „Antwort absenden“ steht „noch 1 Termin offen“; nur dieser Termin bleibt rot |
 | 6 | Letzten Termin ausfüllen, absenden | Hinweis „Access Key ist noch nicht eingetragen“ (Beweis: Prüfung funktioniert) |
 | 7 | Key einbauen (1D), nach „Ready“ in Vercel Seite neu laden | Seite lädt; Titelbild und 3 Fotos sind sichtbar |
 | 8 | Als „Nils“ komplett ausfüllen, Kommentar „Test 1“, absenden | Bestätigung „Danke, Nils!“ erscheint, ohne Seitenwechsel |

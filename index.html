@@ -254,6 +254,9 @@
   button.send:active { transform: translateY(1px); }
   button.send.incomplete { opacity: .75; }
   button.send:disabled { cursor: wait; opacity: .6; }
+  .send-box { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .send-hint { font-size: .85rem; color: var(--amber-soft); min-height: 1.2em; text-align: center; }
+  .send-hint.done { color: #b9e0c6; }
   .alert {
     display: none; margin-top: 14px; padding: 12px 16px; border-radius: 12px;
     background: #fbeaea; color: var(--missing); border: 1px solid #f0c4c0; font-weight: 500;
@@ -395,7 +398,10 @@
 
     <div class="submit-area">
       <p>Du kannst deine Antwort jederzeit neu absenden – <b>es zählt die letzte.</b></p>
-      <button type="submit" class="send incomplete" id="send">Antwort absenden</button>
+      <div class="send-box">
+        <button type="submit" class="send incomplete" id="send">Antwort absenden</button>
+        <span class="send-hint" id="send-hint" aria-live="polite"></span>
+      </div>
     </div>
     <div class="alert" id="alert" role="alert"></div>
 
@@ -501,8 +507,12 @@ function updateProgress() {
   $("bar").style.width = (done / ALL_DAYS.length * 100) + "%";
   const complete = done === ALL_DAYS.length && getName();
   $("send").classList.toggle("incomplete", !complete);
-  $("send").textContent = complete ? "Antwort absenden"
-    : (done < ALL_DAYS.length ? `Noch ${ALL_DAYS.length - done} Termin${ALL_DAYS.length - done === 1 ? "" : "e"} offen` : "Bitte Namen wählen");
+  $("send").textContent = "Antwort absenden";
+  const open = ALL_DAYS.length - done, hints = [];
+  if (!getName()) hints.push("Name fehlt");
+  if (open) hints.push(`noch ${open} Termin${open === 1 ? "" : "e"} offen`);
+  $("send-hint").textContent = complete ? "✓ Alles ausgefüllt" : hints.join(" · ");
+  $("send-hint").classList.toggle("done", !!complete);
   // Markierung entfernen, sobald ein Termin bewertet wurde
   ALL_DAYS.forEach(d => { if (getVal(d) !== null) $("row-" + d).classList.remove("missing"); });
   if (getName()) $("names").classList.remove("missing");
