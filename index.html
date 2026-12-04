@@ -4,22 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Ein Abend für uns · Terminfindung</title>
+<title>Team-Kickoff 2027 · Terminfindung</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   /* ============ Farben & Grundwerte ============ */
   :root {
-    --cream: #f8f1e4;
-    --cream-2: #efe3cc;
-    --paper: #fffaf1;
-    --green: #1f3a2e;
-    --green-2: #2d5243;
-    --amber: #d9922e;
-    --amber-2: #b8741a;
-    --amber-soft: #f6dfb4;
-    --wine: #8c2f39;
+    --cream: #f3f1ec;
+    --cream-2: #e2ddd2;
+    --paper: #fffdf9;
+    --green: #1d3346;
+    --green-2: #2b4a63;
+    --amber: #e08a4f;
+    --amber-2: #b9612a;
+    --amber-soft: #f8d9bd;
+    --wine: #6d4a6e;
     --ink: #2a2620;
     --muted: #6e6353;
     --ok: #3f7d55;
@@ -27,7 +27,7 @@
     --no: #9b3b3b;
     --missing: #c0392b;
     --radius: 16px;
-    --shadow: 0 10px 30px rgba(31, 58, 46, .12);
+    --shadow: 0 10px 30px rgba(29, 51, 70, .12);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -50,7 +50,7 @@
     align-items: flex-end;
     color: var(--cream);
     /* Rückfall, falls das Bild nicht lädt */
-    background: radial-gradient(ellipse at 30% 20%, #6b4a1c 0%, #2a2116 45%, #142219 100%);
+    background: radial-gradient(ellipse at 70% 85%, #e08a4f 0%, #6d4a6e 35%, #1d3346 70%, #101d29 100%);
     overflow: hidden;
   }
   .hero img {
@@ -61,29 +61,29 @@
   .hero::after {
     content: "";
     position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(20,30,24,.15) 0%, rgba(20,30,24,.45) 50%, rgba(20,30,24,.92) 100%);
+    background: linear-gradient(180deg, rgba(16,29,41,.15) 0%, rgba(16,29,41,.45) 50%, rgba(16,29,41,.92) 100%);
   }
   .hero .wrap { position: relative; z-index: 1; padding-bottom: 56px; padding-top: 80px; width: 100%; }
   .eyebrow {
     display: inline-block;
     font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700;
     color: var(--amber-soft);
-    background: rgba(217,146,46,.18);
-    border: 1px solid rgba(246,223,180,.35);
+    background: rgba(224,138,79,.2);
+    border: 1px solid rgba(248,217,189,.4);
     padding: 6px 12px; border-radius: 999px;
     margin-bottom: 18px;
   }
   .hero h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 700; }
   .hero h1 em { font-style: italic; color: var(--amber-soft); }
-  .hero .sub { margin-top: 14px; font-size: 1.1rem; color: #eadfca; max-width: 560px; }
-  .lights { position: absolute; top: 0; left: 0; right: 0; height: 60px; z-index: 1; pointer-events: none; }
-  .lights span {
-    position: absolute; top: 18px; width: 9px; height: 9px; border-radius: 50%;
-    background: #ffd27a; box-shadow: 0 0 12px 4px rgba(255,200,100,.6);
-    animation: twinkle 3s ease-in-out infinite;
+  .hero .sub { margin-top: 14px; font-size: 1.1rem; color: #e6e9ee; max-width: 580px; }
+  .dawn {
+    position: absolute; left: 50%; bottom: -55vh; z-index: 1; pointer-events: none;
+    width: 120vh; height: 120vh; margin-left: -60vh; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,190,130,.45) 0%, rgba(224,138,79,.18) 35%, rgba(224,138,79,0) 65%);
+    animation: rise-sun 9s ease-out both;
   }
-  @keyframes twinkle { 0%,100% { opacity: 1 } 50% { opacity: .45 } }
-  @media (prefers-reduced-motion: reduce) { .lights span { animation: none; } html { scroll-behavior: auto; } }
+  @keyframes rise-sun { from { transform: translateY(18vh); opacity: .2 } to { transform: none; opacity: 1 } }
+  @media (prefers-reduced-motion: reduce) { .dawn { animation: none; } html { scroll-behavior: auto; } }
 
   /* ============ Einladung ============ */
   .invite {
@@ -137,7 +137,7 @@
     transition: all .15s;
   }
   .chip span:hover { border-color: var(--amber); }
-  .chip input:checked + span { background: var(--green); border-color: var(--green); color: var(--cream); box-shadow: 0 6px 16px rgba(31,58,46,.25); }
+  .chip input:checked + span { background: var(--green); border-color: var(--green); color: var(--cream); box-shadow: 0 6px 16px rgba(29,51,70,.25); }
   .chip input:focus-visible + span { outline: 3px solid var(--amber); outline-offset: 2px; }
   .names.missing .chip span { border-color: var(--missing); background: #fbeaea; }
 
@@ -156,7 +156,7 @@
   .weeks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .week {
     background: var(--paper); border-radius: var(--radius);
-    box-shadow: 0 4px 14px rgba(31,58,46,.07);
+    box-shadow: 0 4px 14px rgba(29,51,70,.07);
     border: 1px solid var(--cream-2);
     overflow: hidden;
   }
@@ -169,10 +169,10 @@
   .week-none {
     font: inherit; font-size: .76rem; font-weight: 700; cursor: pointer;
     background: transparent; color: var(--amber-soft);
-    border: 1px solid rgba(246,223,180,.5); border-radius: 999px; padding: 5px 10px;
+    border: 1px solid rgba(248,217,189,.5); border-radius: 999px; padding: 5px 10px;
     white-space: nowrap;
   }
-  .week-none:hover { background: rgba(246,223,180,.15); }
+  .week-none:hover { background: rgba(248,217,189,.15); }
   .week-none:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
   .day {
@@ -184,6 +184,7 @@
   .day:first-of-type { border-top: 0; }
   .day legend { float: left; font-weight: 700; color: var(--ink); font-size: .98rem; padding: 0; }
   .day legend small { display: block; font-weight: 400; color: var(--muted); font-size: .76rem; }
+  .week-note { padding: 7px 14px; font-size: .78rem; color: var(--muted); background: var(--cream); border-top: 1px solid var(--cream-2); }
   .day.missing { background: #fbeaea; box-shadow: inset 4px 0 0 var(--missing); }
   .day.missing legend { color: var(--missing); }
 
@@ -217,15 +218,15 @@
     background: var(--green); color: var(--cream);
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
   }
-  .submit-area p { margin: 0; font-size: .95rem; color: #d9e3dc; }
+  .submit-area p { margin: 0; font-size: .95rem; color: #d8e0e8; }
   .submit-area p b { color: var(--amber-soft); }
   button.send {
     font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer;
-    background: var(--amber); color: #1d1408; border: 0; border-radius: 999px;
+    background: var(--amber); color: #1a1008; border: 0; border-radius: 999px;
     padding: 14px 28px; box-shadow: 0 6px 18px rgba(0,0,0,.25);
     transition: transform .1s, background .2s, opacity .2s;
   }
-  button.send:hover { background: #e9a43e; }
+  button.send:hover { background: #ea9a62; }
   button.send:active { transform: translateY(1px); }
   button.send.incomplete { opacity: .75; }
   button.send:disabled { cursor: wait; opacity: .6; }
@@ -258,7 +259,7 @@
   .link-btn:hover { background: var(--green); color: var(--cream); }
 
   /* Footer */
-  footer { margin-top: 56px; padding: 28px 0 36px; background: #172b22; color: #b9c7bf; font-size: .85rem; }
+  footer { margin-top: 56px; padding: 28px 0 36px; background: #14273a; color: #b8c4cf; font-size: .85rem; }
   footer a { color: var(--amber-soft); }
   footer p { margin: 4px 0; }
 
@@ -283,13 +284,13 @@
 
 <!-- ============ HERO ============ -->
 <header class="hero">
-  <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=75"
-       alt="Festlich gedeckter Tisch in warmem Licht" onerror="this.remove()">
-  <div class="lights" aria-hidden="true" id="lights"></div>
+  <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2000&q=75"
+       alt="Berggipfel über einem Wolkenmeer im Morgenlicht" onerror="this.remove()">
+  <div class="dawn" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="eyebrow">People &amp; Culture · Team-Abend 2026</span>
-    <h1>Ein Abend<br><em>nur für uns.</em></h1>
-    <p class="sub">Lichterketten, ein gedeckter Tisch, gute Gespräche – erst finden wir den Termin, dann entscheiden wir gemeinsam, was wir machen.</p>
+    <span class="eyebrow">People &amp; Culture · Team-Kickoff 2027</span>
+    <h1>Gemeinsam<br><em>ins neue Jahr.</em></h1>
+    <p class="sub">Ein Tag in der Marienburg Monheim: Kaffee, Klarheit und Zeit füreinander – wir sammeln Kraft, setzen den Fokus und starten als Team in 2027.</p>
   </div>
 </header>
 
@@ -297,20 +298,21 @@
 
   <!-- ============ EINLADUNG ============ -->
   <div class="invite">
-    <p>Hallo Lisa, Rebekka und Katrin – das Jahr war voll, Zeit für einen Abend nur für uns. Was wir machen, entscheiden wir gemeinsam; zuerst brauchen wir einen Termin, der für alle passt. Trag bis Donnerstag, 5. November ein, wann du kannst – dauert keine zwei Minuten.</p>
+    <p>Hallo Lisa, Rebekka und Katrin – ein neues Jahr, ein guter Moment, um gemeinsam innezuhalten und loszulegen. Für unseren Team-Kickoff 2027 nehmen wir uns einen ganzen Tag in der Marienburg Monheim: Wir schauen auf unsere Strategie, schärfen die Roadmap und nehmen uns Zeit für unsere Team-Themen – in ruhiger, gemütlicher Atmosphäre, mit Raum zum Nachdenken und Durchatmen. Damit der Tag für alle passt, trag bitte bis Freitag, 11. Dezember ein, wann du kannst – dauert nur ein paar Minuten.</p>
     <p class="sign">Nils</p>
     <div class="facts">
-      <span class="fact">🕡 jeweils <b>ab 18:30 Uhr</b></span>
-      <span class="fact">📅 18 Termine · KW 46–51</span>
-      <span class="fact">⏳ Antwort bis <b>Do, 05.11.2026</b></span>
+      <span class="fact">🕘 jeweils <b>9:00–17:00 Uhr</b></span>
+      <span class="fact">📍 <b>Marienburg Monheim</b></span>
+      <span class="fact">📅 28 Termine · KW 1–6</span>
+      <span class="fact">⏳ Antwort bis <b>Fr, 11.12.2026</b></span>
     </div>
   </div>
 
   <!-- ============ BILDER ============ -->
   <div class="gallery" aria-hidden="true">
-    <figure><img src="https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy" onerror="this.remove()"></figure>
-    <figure><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy" onerror="this.remove()"></figure>
-    <figure><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy" onerror="this.remove()"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy" onerror="this.remove()"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy" onerror="this.remove()"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy" onerror="this.remove()"></figure>
   </div>
 
   <!-- ============ FORMULAR ============ -->
@@ -331,7 +333,7 @@
     <section class="block">
       <div class="step-title">
         <span class="step-no">2</span>
-        <h2>Wann kannst du?<small>Bitte jeden der 18 Termine bewerten. Ganze Woche verhindert? Ein Klick auf „Woche: passt nicht“.</small></h2>
+        <h2>Wann kannst du?<small>Bitte jeden der <span id="total-a">28</span> Termine bewerten. Ganze Woche verhindert? Ein Klick auf „Woche: passt nicht“.</small></h2>
       </div>
       <div class="toolbar">
         <div class="legend">
@@ -339,7 +341,7 @@
           <span><i style="background:var(--maybe)"></i>passt notfalls</span>
           <span><i style="background:var(--no)"></i>passt nicht</span>
         </div>
-        <div class="progress" aria-live="polite"><span id="count">0</span> / 18 bewertet<span class="bar"><b id="bar"></b></span></div>
+        <div class="progress" aria-live="polite"><span id="count">0</span> / <span id="total-b">28</span> bewertet<span class="bar"><b id="bar"></b></span></div>
       </div>
       <div class="weeks" id="weeks"></div>
     </section>
@@ -347,9 +349,9 @@
     <section class="block">
       <div class="step-title">
         <span class="step-no">3</span>
-        <h2>Ideen? <small>Optional – z.&nbsp;B. Wünsche zur Art des Abends.</small></h2>
+        <h2>Themen &amp; Wünsche? <small>Optional – was soll beim Kickoff auf den Tisch?</small></h2>
       </div>
-      <textarea id="comment" maxlength="1500" placeholder="Raclette, Weihnachtsmarkt, Kochkurs, Escape Room … oder ganz was anderes?"></textarea>
+      <textarea id="comment" maxlength="1500" placeholder="Strategie-Schwerpunkte, Roadmap-Fragen, Team-Themen, Wünsche zum Ablauf (z. B. Spaziergang am Rhein) …"></textarea>
     </section>
 
     <div class="submit-area">
@@ -358,14 +360,14 @@
     </div>
     <div class="alert" id="alert" role="alert"></div>
 
-    <p class="privacy"><b>Datenschutz:</b> Übermittelt werden nur dein Vorname, deine Terminantworten und dein optionaler Kommentar. Die Daten dienen ausschließlich der Terminfindung, werden über den Dienst Web3Forms per E-Mail an Nils übermittelt und nach dem Event gelöscht.</p>
+    <p class="privacy"><b>Datenschutz:</b> Übermittelt werden nur dein Vorname, deine Terminantworten und dein optionaler Kommentar. Die Daten dienen ausschließlich der Terminfindung, werden über den Dienst Web3Forms per E-Mail an Nils übermittelt und nach dem Kickoff gelöscht.</p>
   </form>
 
   <!-- ============ BESTÄTIGUNG ============ -->
   <div class="thanks" id="thanks" role="status" tabindex="-1">
-    <div class="glow" aria-hidden="true">🥂</div>
+    <div class="glow" aria-hidden="true">🌅</div>
     <h2 id="thanks-title">Danke!</h2>
-    <p>Deine Antwort ist angekommen. Sobald alle eingetragen haben, meldet sich Nils mit dem Termin.</p>
+    <p>Deine Antwort ist angekommen. Sobald alle eingetragen haben, meldet sich Nils mit dem Kickoff-Termin.</p>
     <div class="summary" id="summary"></div>
     <p style="color:var(--muted);font-size:.92rem">Doch etwas ändern? Kein Problem – einfach neu absenden, es zählt die letzte Antwort.</p>
     <button type="button" class="link-btn" id="edit">Antwort ändern</button>
@@ -376,7 +378,7 @@
 <footer>
   <div class="wrap">
     <p><b>Bildnachweis:</b> Fotos von <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>, genutzt unter der <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash-Lizenz</a> (frei nutzbar).</p>
-    <p>Datenübermittlung per E-Mail über <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a> · Daten werden nach dem Event gelöscht.</p>
+    <p>Datenübermittlung per E-Mail über <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a> · Daten werden nach dem Kickoff gelöscht.</p>
   </div>
 </footer>
 
@@ -385,16 +387,18 @@
    EINSTELLUNG: Hier den Web3Forms Access Key einfügen.
    Beispiel: const ACCESS_KEY = "a1b2c3d4-....";
    ========================================================= */
-const ACCESS_KEY = "d38d9c98-35a2-4500-97d6-d1fefdf15434";
+const ACCESS_KEY = "[ACCESS_KEY]";
 
 const NAMES = ["Lisa", "Rebekka", "Katrin", "Nils"];
+const TIME = "9:00–17:00 Uhr";
+// Bewusst ausgelassen: Fr 01.01. (Neujahr), Do 04.02. (Weiberfastnacht), Mo 08.02. (Rosenmontag)
 const WEEKS = [
-  { kw: 46, range: "10.–12. Nov", days: ["2026-11-10", "2026-11-11", "2026-11-12"] },
-  { kw: 47, range: "17.–19. Nov", days: ["2026-11-17", "2026-11-18", "2026-11-19"] },
-  { kw: 48, range: "24.–26. Nov", days: ["2026-11-24", "2026-11-25", "2026-11-26"] },
-  { kw: 49, range: "1.–3. Dez",   days: ["2026-12-01", "2026-12-02", "2026-12-03"] },
-  { kw: 50, range: "8.–10. Dez",  days: ["2026-12-08", "2026-12-09", "2026-12-10"] },
-  { kw: 51, range: "15.–17. Dez", days: ["2026-12-15", "2026-12-16", "2026-12-17"] }
+  { kw: 1, range: "4.–8. Jan",   days: ["2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08"] },
+  { kw: 2, range: "11.–15. Jan", days: ["2027-01-11", "2027-01-12", "2027-01-13", "2027-01-14", "2027-01-15"] },
+  { kw: 3, range: "18.–22. Jan", days: ["2027-01-18", "2027-01-19", "2027-01-20", "2027-01-21", "2027-01-22"] },
+  { kw: 4, range: "25.–29. Jan", days: ["2027-01-25", "2027-01-26", "2027-01-27", "2027-01-28", "2027-01-29"] },
+  { kw: 5, range: "1.–5. Feb",   days: ["2027-02-01", "2027-02-02", "2027-02-03", "2027-02-05"], note: "Do 04.02. entfällt (Weiberfastnacht)" },
+  { kw: 6, range: "9.–12. Feb",  days: ["2027-02-09", "2027-02-10", "2027-02-11", "2027-02-12"], note: "Mo 08.02. entfällt (Rosenmontag)" }
 ];
 const OPTIONS = [
   { value: 2, label: "passt",          short: "✓",  cls: "ok" },
@@ -403,26 +407,17 @@ const OPTIONS = [
 ];
 const WD = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const ALL_DAYS = WEEKS.flatMap(w => w.days);
-const STORE = "teamevent-entwurf";
+const STORE = "kickoff2027-entwurf";
 
 const $ = id => document.getElementById(id);
-function dayLabel(iso) {           // "Di 10.11."
+function dayLabel(iso) {           // "Di 12.01."
   const [y, m, d] = iso.split("-").map(Number);
   const dt = new Date(y, m - 1, d);
   return `${WD[dt.getDay()]} ${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.`;
 }
 
-/* ---------- Lichterkette im Hero ---------- */
-(function () {
-  const box = $("lights");
-  for (let i = 0; i < 18; i++) {
-    const s = document.createElement("span");
-    s.style.left = (3 + i * 5.5) + "%";
-    s.style.top = (14 + Math.sin(i * 0.9) * 8) + "px";
-    s.style.animationDelay = (i * 0.37 % 3) + "s";
-    box.appendChild(s);
-  }
-})();
+/* ---------- Anzahl Termine in die Texte ---------- */
+$("total-a").textContent = $("total-b").textContent = ALL_DAYS.length;
 
 /* ---------- Namen aufbauen ---------- */
 NAMES.forEach(n => {
@@ -439,12 +434,13 @@ WEEKS.forEach(w => {
   let html = `<div class="week-head"><h3>KW ${w.kw}<span>${w.range}</span></h3>
     <button type="button" class="week-none" data-kw="${w.kw}">Woche: passt nicht</button></div>`;
   w.days.forEach(iso => {
-    html += `<fieldset class="day" id="row-${iso}"><legend>${dayLabel(iso)}<small>ab 18:30 Uhr</small></legend><div class="opts">`;
+    html += `<fieldset class="day" id="row-${iso}"><legend>${dayLabel(iso)}<small>${TIME}</small></legend><div class="opts">`;
     OPTIONS.forEach(o => {
       html += `<label class="opt ${o.cls}" title="${o.label}"><input type="radio" name="d-${iso}" value="${o.value}" aria-label="${dayLabel(iso)}: ${o.label}"><span>${o.short}&nbsp;${o.cls === "ok" ? "passt" : o.cls === "maybe" ? "notfalls" : "nicht"}</span></label>`;
     });
     html += `</div></fieldset>`;
   });
+  if (w.note) html += `<div class="week-note">${w.note}</div>`;
   card.innerHTML = html;
   $("weeks").appendChild(card);
 });
@@ -560,8 +556,8 @@ Zeitstempel: ${stamp}`;
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
         access_key: ACCESS_KEY,
-        subject: `Team-Event – Antwort von ${name}`,
-        from_name: "Team-Event Terminfindung",
+        subject: `Team-Kickoff 2027 – Antwort von ${name}`,
+        from_name: "Team-Kickoff 2027 Terminfindung",
         Name: name,
         message: message,
         botcheck: false
